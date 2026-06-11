@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>기출문제 풀이</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" id="setupView">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">방송대 기출 연습</p>
+            <h1>기출문제 풀이</h1>
+          </div>
+          <div class="summary-strip" aria-label="학습 기록">
+            <div>
+              <span id="totalAttempts">0</span>
+              <small>풀이</small>
+            </div>
+            <div>
+              <span id="accuracyRate">0%</span>
+              <small>정답률</small>
+            </div>
+            <div>
+              <span id="wrongCount">0</span>
+              <small>오답</small>
+            </div>
+          </div>
+        </header>
+
+        <div class="setup-grid">
+          <section class="panel controls-panel">
+            <h2>연습 설정</h2>
+            <div class="field-grid">
+              <label>
+                <span>과목</span>
+                <select id="subjectFilter"></select>
+              </label>
+              <label>
+                <span>년도</span>
+                <select id="yearFilter"></select>
+              </label>
+              <label>
+                <span>문항 수</span>
+                <select id="countFilter">
+                  <option value="10">10문항</option>
+                  <option value="20">20문항</option>
+                  <option value="50">50문항</option>
+                  <option value="all">전체</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <label class="check-control">
+                <input type="checkbox" id="shuffleToggle" checked>
+                <span>랜덤 섞기</span>
+              </label>
+              <label class="check-control">
+                <input type="checkbox" id="wrongOnlyToggle">
+                <span>오답만 풀기</span>
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button class="primary-button" id="startButton" type="button">시작</button>
+              <button class="ghost-button" id="resetStatsButton" type="button">기록 초기화</button>
+            </div>
+          </section>
+
+          <section class="panel overview-panel">
+            <h2>문제 구성</h2>
+            <div class="subject-list" id="subjectOverview"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="workspace is-hidden" id="practiceView">
+        <header class="practice-header">
+          <button class="ghost-button compact" id="backButton" type="button">설정</button>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="progressText">0 / 0</span>
+              <span id="questionMeta"></span>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar"></div>
+            </div>
+          </div>
+        </header>
+
+        <article class="question-surface">
+          <div id="commonBlock" class="common-block is-hidden"></div>
+          <h2 id="questionTitle"></h2>
+          <div id="questionText" class="question-text"></div>
+          <div id="choices" class="choices"></div>
+          <div id="feedback" class="feedback is-hidden"></div>
+          <div class="practice-actions">
+            <button class="ghost-button previous-button" id="previousButton" type="button">이전</button>
+            <button class="ghost-button" id="skipButton" type="button">건너뛰기</button>
+            <button class="primary-button" id="nextButton" type="button" disabled>다음</button>
+          </div>
+        </article>
+
+        <section class="source-section">
+          <div class="section-heading">
+            <h2>원문 이미지</h2>
+            <span id="imageCount"></span>
+          </div>
+          <div id="sourceImages" class="source-images"></div>
+        </section>
+      </section>
+
+      <section class="workspace is-hidden" id="resultView">
+        <section class="panel result-panel">
+          <p class="eyebrow">연습 결과</p>
+          <h1 id="resultTitle"></h1>
+          <div class="result-grid">
+            <div>
+              <span id="resultCorrect">0</span>
+              <small>정답</small>
+            </div>
+            <div>
+              <span id="resultWrong">0</span>
+              <small>오답</small>
+            </div>
+            <div>
+              <span id="resultSkipped">0</span>
+              <small>건너뜀</small>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="retryWrongButton" type="button">이번 오답 다시 풀기</button>
+            <button class="ghost-button" id="finishButton" type="button">설정으로</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="data/questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
